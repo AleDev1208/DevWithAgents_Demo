@@ -148,7 +148,7 @@ Definir objetivos cuantitativos después de medir: latencia p95, concurrencia es
 | Validación | FluentValidation o validadores propios | Mantener validación de entrada clara; evitar duplicar reglas de dominio. Verificar la licencia vigente antes de adoptarla. |
 | Casos de uso | Handlers propios registrados con DI | Evita dependencias con licencia comercial (ver más abajo). |
 | Mapeo | Mapeo manual (métodos de extensión) | Explícito y sin dependencia con licencia comercial. |
-| Identidad | ASP.NET Core Identity o proveedor OIDC externo | No implementar criptografía ni gestión de contraseñas manualmente. **Pendiente de decisión (ADR).** |
+| Identidad | ASP.NET Core Identity + JWT de acceso corto y refresh token rotativo, detrás de `IIdentityService` | No implementar criptografía ni gestión de contraseñas manualmente. Ver [ADR-0010](architecture/decisions/0010-identidad-y-autenticacion.md). |
 | Autorización | Policies y roles/claims | Permisos expresivos por operación. |
 | Logging | ILogger + Serilog si se necesita enriquecimiento/sinks | Logs estructurados y correlacionables. |
 | Pruebas | xUnit (v3) | Pruebas unitarias e integración. |
@@ -351,7 +351,9 @@ Controles obligatorios:
 
 ### Identidad
 
-Para un producto real, valorar un proveedor OIDC administrado si se necesita MFA, recuperación de cuenta, SSO y menor carga operativa. Si se usa ASP.NET Core Identity, configurar correctamente hashing, confirmación, recuperación, bloqueo, MFA y políticas. No crear un sistema de tokens propio. Mantener la identidad detrás de una abstracción en Application para poder cambiar de proveedor. **Decisión pendiente (ADR).**
+Para un producto real, valorar un proveedor OIDC administrado si se necesita MFA, recuperación de cuenta, SSO y menor carga operativa. Si se usa ASP.NET Core Identity, configurar correctamente hashing, confirmación, recuperación, bloqueo, MFA y políticas. Mantener la identidad detrás de una abstracción en Application para poder cambiar de proveedor.
+
+**Decisión (ADR-0010):** para el MVP se usa ASP.NET Core Identity para usuarios y credenciales, y la API emite un JWT de acceso de vida corta (claims `tenant_id` y rol) y un refresh token rotativo guardado como hash. No se implementa criptografía propia, pero sí se emiten tokens propios, por lo que la firma, la rotación de claves y la revocación requieren controles específicos descritos en el [ADR-0010](architecture/decisions/0010-identidad-y-autenticacion.md). Si se necesita SSO o MFA administrado, se migrará a un proveedor OIDC.
 
 ## 10. Concurrencia e integridad de inventario
 
@@ -567,7 +569,7 @@ Una decisión solo pasa a *Aceptada* cuando el responsable del proyecto la aprue
 | ADR-007 | Docker + CI/CD | Reproducibilidad y calidad | No debería cambiar; puede variar proveedor. |
 | ADR-008 | EF Core | Productividad e integración con .NET | Consultas críticas requieran SQL especializado. |
 | ADR-009 | Estrategia de concurrencia del saldo: UPDATE condicional atómico (**Aceptada**, ver [ADR-0009](architecture/decisions/0009-concurrencia-del-saldo.md)) | Evita sobreventa sin reintentos y es verificable con una prueba | La contención real exija otro enfoque. |
-| ADR-010 | Identidad (propuesta: ASP.NET Core Identity + JWT detrás de una abstracción) | Menor costo inicial con posibilidad de migrar a OIDC | Se necesite SSO/MFA administrado. |
+| ADR-010 | Identidad: ASP.NET Core Identity + JWT detrás de una abstracción (**Aceptada**, ver [ADR-0010](architecture/decisions/0010-identidad-y-autenticacion.md)) | Menor costo inicial con posibilidad de migrar a OIDC | Se necesite SSO/MFA administrado. |
 | ADR-011 | Tipo de cantidades (propuesta: `decimal` con unidades que admitan o no fracciones) | Cubre unidades fraccionarias y enteras | Todas las unidades sean indivisibles. |
 | ADR-012 | Controllers o Minimal APIs | Familiaridad del mercado frente a menor ceremonia | Cambien el equipo o los requisitos. |
 
