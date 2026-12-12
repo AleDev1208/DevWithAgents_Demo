@@ -347,7 +347,7 @@ Controles obligatorios:
 7. No permitir que un rol de tenant cambie su propio `TenantId`.
 8. Considerar Row-Level Security de PostgreSQL como defensa adicional, no como sustituto de autorización y pruebas.
 9. Auditar acciones administrativas y accesos privilegiados.
-10. Mantener un modelo de amenazas ligero (STRIDE, una página) centrado en el acceso entre tenants y la escalada de rol.
+10. Mantener un modelo de amenazas ligero (STRIDE) centrado en el acceso entre tenants y la escalada de rol: [threat-model.md](security/threat-model.md).
 
 ### Identidad
 
