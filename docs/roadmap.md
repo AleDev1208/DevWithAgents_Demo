@@ -142,7 +142,7 @@ Definir objetivos cuantitativos después de medir: latencia p95, concurrencia es
 |---|---|---|
 | Lenguaje | C# 14 | Lenguaje principal y tipado estático del ecosistema .NET. |
 | Runtime/framework | .NET 10 LTS / ASP.NET Core 10 | Versión LTS apropiada para un proyecto nuevo; revisar política de soporte antes de producción. |
-| API | ASP.NET Core Web API | Middleware, routing, DI, autenticación y OpenAPI integrados. Controllers vs. Minimal APIs: **pendiente de decisión (ADR)**. |
+| API | ASP.NET Core Web API | Middleware, routing, DI, autenticación y OpenAPI integrados. Endpoints con Controllers ([ADR-0012](architecture/decisions/0012-controllers-vs-minimal-apis.md)). |
 | Persistencia | EF Core 10 | ORM integrado con .NET, migraciones y LINQ. |
 | Base de datos | PostgreSQL | Relacional, transaccional, robusta y con buen soporte para índices y restricciones. |
 | Validación | FluentValidation o validadores propios | Mantener validación de entrada clara; evitar duplicar reglas de dominio. Verificar la licencia vigente antes de adoptarla. |
@@ -182,7 +182,7 @@ No empezar con microservicios. Un único despliegue reduce costos y complejidad 
 InventoryManagement.sln
 ├── src/
 │   ├── InventoryManagement.Api/
-│   │   ├── Endpoints/ o Controllers/
+│   │   ├── Controllers/
 │   │   ├── Middleware/
 │   │   ├── Authentication/
 │   │   └── Program.cs
@@ -283,7 +283,7 @@ InventoryMovement 0..1 ── 1 InventoryMovement   (reversión)
 - Unicidad compuesta: `(TenantId, SKU)` y `(TenantId, Barcode)` cuando exista.
 - Saldo compuesto: `(TenantId, ProductId, WarehouseId)`.
 - Claves foráneas compuestas que incluyan `TenantId`, para que la base de datos impida referenciar recursos de otro tenant.
-- Cantidades con `numeric/decimal` si se admiten unidades fraccionarias; `integer` si todas son indivisibles. **Pendiente de decisión (ADR).**
+- Cantidades como `decimal` (C#) y `numeric(18,3)` (PostgreSQL), con una unidad de medida que define si admite fracciones, según [ADR-0011](architecture/decisions/0011-tipo-de-cantidades.md).
 - Movimientos con cantidad positiva y tipo que determina el efecto.
 - Restricción `CHECK (quantity >= 0)` en el saldo como defensa en profundidad.
 - Índices por tenant y campos habituales de búsqueda.
@@ -570,8 +570,8 @@ Una decisión solo pasa a *Aceptada* cuando el responsable del proyecto la aprue
 | ADR-008 | EF Core | Productividad e integración con .NET | Consultas críticas requieran SQL especializado. |
 | ADR-009 | Estrategia de concurrencia del saldo: UPDATE condicional atómico (**Aceptada**, ver [ADR-0009](architecture/decisions/0009-concurrencia-del-saldo.md)) | Evita sobreventa sin reintentos y es verificable con una prueba | La contención real exija otro enfoque. |
 | ADR-010 | Identidad: ASP.NET Core Identity + JWT detrás de una abstracción (**Aceptada**, ver [ADR-0010](architecture/decisions/0010-identidad-y-autenticacion.md)) | Menor costo inicial con posibilidad de migrar a OIDC | Se necesite SSO/MFA administrado. |
-| ADR-011 | Tipo de cantidades (propuesta: `decimal` con unidades que admitan o no fracciones) | Cubre unidades fraccionarias y enteras | Todas las unidades sean indivisibles. |
-| ADR-012 | Controllers o Minimal APIs | Familiaridad del mercado frente a menor ceremonia | Cambien el equipo o los requisitos. |
+| ADR-011 | Tipo de cantidades: `decimal(18,3)` con unidad de medida que define si admite fracciones (**Aceptada**, ver [ADR-0011](architecture/decisions/0011-tipo-de-cantidades.md)) | Cubre unidades fraccionarias y enteras | Todas las unidades sean indivisibles. |
+| ADR-012 | Controllers para definir los endpoints (**Aceptada**, ver [ADR-0012](architecture/decisions/0012-controllers-vs-minimal-apis.md)) | Familiaridad del mercado frente a menor ceremonia | Cambien el equipo o los requisitos. |
 
 ## 18. Riesgos y mitigaciones
 
