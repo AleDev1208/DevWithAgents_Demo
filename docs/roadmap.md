@@ -287,7 +287,7 @@ InventoryMovement 0..1 ── 1 InventoryMovement   (reversión)
 - Movimientos con cantidad positiva y tipo que determina el efecto.
 - Restricción `CHECK (quantity >= 0)` en el saldo como defensa en profundidad.
 - Índices por tenant y campos habituales de búsqueda.
-- Concurrencia: actualización condicional atómica, o concurrencia optimista (`xmin`) con reintentos, según el diseño y el proveedor. **Pendiente de decisión (ADR).**
+- Concurrencia del saldo: actualización condicional atómica (`UPDATE ... WHERE quantity >= @q`) y comprobación de filas afectadas, según [ADR-0009](architecture/decisions/0009-concurrencia-del-saldo.md). La concurrencia optimista (`xmin`) se usa en el catálogo (RNF-12), no en el saldo.
 - Definir si el saldo se calcula desde movimientos o se mantiene como proyección/materialización transaccional. Para el MVP puede mantenerse `InventoryBalance` actualizado junto con el movimiento, con reconciliación periódica y pruebas que verifiquen ambos.
 
 ## 8. API: recursos y convenciones
@@ -566,7 +566,7 @@ Una decisión solo pasa a *Aceptada* cuando el responsable del proyecto la aprue
 | ADR-006 | Movimientos inmutables | Auditoría y trazabilidad | No debería cambiar; ampliar con correcciones compensatorias. |
 | ADR-007 | Docker + CI/CD | Reproducibilidad y calidad | No debería cambiar; puede variar proveedor. |
 | ADR-008 | EF Core | Productividad e integración con .NET | Consultas críticas requieran SQL especializado. |
-| ADR-009 | Estrategia de concurrencia del saldo (propuesta: UPDATE condicional atómico) | Evita sobreventa sin reintentos y es verificable con una prueba | La contención real exija otro enfoque. |
+| ADR-009 | Estrategia de concurrencia del saldo: UPDATE condicional atómico (**Aceptada**, ver [ADR-0009](architecture/decisions/0009-concurrencia-del-saldo.md)) | Evita sobreventa sin reintentos y es verificable con una prueba | La contención real exija otro enfoque. |
 | ADR-010 | Identidad (propuesta: ASP.NET Core Identity + JWT detrás de una abstracción) | Menor costo inicial con posibilidad de migrar a OIDC | Se necesite SSO/MFA administrado. |
 | ADR-011 | Tipo de cantidades (propuesta: `decimal` con unidades que admitan o no fracciones) | Cubre unidades fraccionarias y enteras | Todas las unidades sean indivisibles. |
 | ADR-012 | Controllers o Minimal APIs | Familiaridad del mercado frente a menor ceremonia | Cambien el equipo o los requisitos. |
