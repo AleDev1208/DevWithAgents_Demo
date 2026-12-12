@@ -28,10 +28,9 @@ Cada decisión técnica relevante del proyecto se registra en un archivo propio,
 | [0008](0008-ef-core.md) | EF Core como ORM | Aceptada |
 | [0009](0009-concurrencia-del-saldo.md) | Estrategia de concurrencia del saldo | Aceptada |
 | [0010](0010-identidad-y-autenticacion.md) | Identidad y autenticación | Aceptada |
+| [0011](0011-tipo-de-cantidades.md) | Tipo de cantidades | Aceptada |
+| [0012](0012-controllers-vs-minimal-apis.md) | Controllers para definir los endpoints | Aceptada |
 
 ### Pendientes de decisión
 
-| ADR | Tema |
-|---|---|
-| 0011 | Tipo de cantidades |
-| 0012 | Controllers vs. Minimal APIs |
+Ninguna por ahora. Las nuevas decisiones se añaden al índice cuando se proponen.
