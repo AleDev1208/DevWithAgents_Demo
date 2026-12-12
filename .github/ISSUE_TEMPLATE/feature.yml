@@ -1,0 +1,61 @@
+name: Funcionalidad o tarea
+description: Nueva funcionalidad, mejora técnica, documentación o tarea de configuración
+title: "tipo(área): descripción corta"
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Un issue describe **una unidad de trabajo** que cabe en un solo PR.
+        El título sigue Conventional Commits: `feat(inventory): registrar entrada de inventario`.
+        Después de crearlo, asigna el **milestone** de la fase y los labels de **área** y **prioridad**.
+        Si cambia el tipo, ajusta también el label `type:*`.
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: ¿Qué problema o necesidad motiva este trabajo?
+    validations:
+      required: true
+
+  - type: input
+    id: referencias
+    attributes:
+      label: Requerimientos o ADR relacionados
+      description: Por ejemplo RF-08, RNF-11, ADR-0009.
+      placeholder: RF-08, ADR-0009
+
+  - type: textarea
+    id: alcance
+    attributes:
+      label: Alcance
+      description: Lista de tareas concretas. Usa casillas para poder marcarlas.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: ¿Cómo sabremos que está terminado? Escribe condiciones verificables.
+      value: |
+        -
+        -
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: seguridad
+    attributes:
+      label: Impacto en seguridad y datos
+      description: Marca lo que aplique. Estos puntos son parte de la Definition of Done.
+      options:
+        - label: Toca datos de un tenant (requiere `TenantId`, filtro y prueba de aislamiento)
+        - label: Requiere autorización por rol o política
+        - label: Modifica existencias (requiere transacción, idempotencia y prueba de concurrencia)
+        - label: Cambia el esquema de la base de datos (requiere migración)
+        - label: Cambia el contrato de la API (requiere actualizar OpenAPI)
