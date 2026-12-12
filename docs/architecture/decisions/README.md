@@ -27,11 +27,11 @@ Cada decisión técnica relevante del proyecto se registra en un archivo propio,
 | [0007](0007-docker-y-ci-cd.md) | Docker y CI/CD con GitHub Actions | Aceptada |
 | [0008](0008-ef-core.md) | EF Core como ORM | Aceptada |
 | [0009](0009-concurrencia-del-saldo.md) | Estrategia de concurrencia del saldo | Aceptada |
+| [0010](0010-identidad-y-autenticacion.md) | Identidad y autenticación | Aceptada |
 
 ### Pendientes de decisión
 
 | ADR | Tema |
 |---|---|
-| 0010 | Identidad y autenticación |
 | 0011 | Tipo de cantidades |
 | 0012 | Controllers vs. Minimal APIs |
