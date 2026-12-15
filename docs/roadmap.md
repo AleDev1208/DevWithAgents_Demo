@@ -179,35 +179,35 @@ No empezar con microservicios. Un único despliegue reduce costos y complejidad 
 ### Estructura de solución
 
 ```text
-InventoryManagement.sln
+Stockly.slnx
 ├── src/
-│   ├── InventoryManagement.Api/
+│   ├── Stockly.Api/
 │   │   ├── Controllers/
 │   │   ├── Middleware/
 │   │   ├── Authentication/
 │   │   └── Program.cs
-│   ├── InventoryManagement.Application/
+│   ├── Stockly.Application/
 │   │   ├── Products/
 │   │   ├── Inventory/
 │   │   ├── Suppliers/
 │   │   ├── Warehouses/
 │   │   ├── Abstractions/
 │   │   └── Behaviors/
-│   ├── InventoryManagement.Domain/
+│   ├── Stockly.Domain/
 │   │   ├── Entities/
 │   │   ├── ValueObjects/
 │   │   ├── Enums/
 │   │   ├── Events/
 │   │   └── Exceptions/
-│   └── InventoryManagement.Infrastructure/
+│   └── Stockly.Infrastructure/
 │       ├── Persistence/
 │       ├── Identity/
 │       ├── Repositories/
 │       └── ExternalServices/
 └── tests/
-    ├── InventoryManagement.UnitTests/
-    ├── InventoryManagement.IntegrationTests/
-    └── InventoryManagement.ArchitectureTests/
+    ├── Stockly.UnitTests/
+    ├── Stockly.IntegrationTests/
+    └── Stockly.ArchitectureTests/
 ```
 
 ### Responsabilidades
