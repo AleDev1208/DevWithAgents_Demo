@@ -1,0 +1,6 @@
+# Ajustes que solo aplican a los proyectos de prueba.
+[*.cs]
+
+# CA1707: los nombres de prueba usan guiones bajos para describir el comportamiento
+# (Metodo_hace_algo_cuando_condicion). Es una convención habitual y legible en las pruebas.
+dotnet_diagnostic.CA1707.severity = none
